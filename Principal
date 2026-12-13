@@ -1,0 +1,24 @@
+package Ecuaciones_lineales;
+
+import Ecuaciones_lineales.JACOBI.MetodoJacobi;
+import Ecuaciones_lineales.Gauss_Seidel.GaussSeidelMetodo;
+
+public class Principal {
+    public static void main(String[] args) {
+        double[][] A = Sistema.getMatrizA();
+        double[] b = Sistema.getVectorB();
+        double[] x0 = Sistema.getXInicial();
+        double tol = 0.0001;
+        int maxIter = 100;
+
+        // Ejecutar Jacobi
+        double[] solJacobi = MetodoJacobi.jacobi(A, b, x0, tol, maxIter);
+        System.out.println("Solución final (Jacobi):");
+        System.out.printf("x = %.6f, y = %.6f, z = %.6f%n%n", solJacobi[0], solJacobi[1], solJacobi[2]);
+
+        // Ejecutar Gauss-Seidel
+        double[] solGauss = GaussSeidelMetodo.gaussSeidel(A, b, x0, tol, maxIter);
+        System.out.println("Solución final (Gauss-Seidel):");
+        System.out.printf("x = %.6f, y = %.6f, z = %.6f%n", solGauss[0], solGauss[1], solGauss[2]);
+    }
+}
